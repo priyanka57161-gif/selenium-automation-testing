@@ -2,12 +2,15 @@ name: Selenium Automation Tests
 
 on:
   push:
-    branches: [main]
+    branches:
+      - main
   pull_request:
-    branches: [main]
+    branches:
+      - main
 
 jobs:
   javascript-tests:
+    name: JavaScript Selenium Tests
     runs-on: ubuntu-latest
 
     steps:
@@ -18,6 +21,7 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
 
       - name: Install dependencies
         run: npm ci
@@ -26,6 +30,7 @@ jobs:
         run: npm test
 
   csharp-tests:
+    name: CSharp Selenium Tests
     runs-on: ubuntu-latest
 
     steps:
@@ -37,5 +42,9 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
+      - name: Restore C# dependencies
+        run: dotnet restore SeleniumAutomationTests.csproj
+
       - name: Run C# tests
-        run: dotnet test csharp-tests/SeleniumAutomationTests.csproj
+        run: dotnet test SeleniumAutomationTests.csproj --no-restore --verbosity normal
+        
